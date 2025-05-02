@@ -20,8 +20,8 @@ When the slot is created we have to store a new record in `AvailabilitySlot` tab
 
 - **id**: Generated
 - **userId**: This is de adminId to track who created this slot
-- **start_time**: Set by admin
-- **end_time**: Set by admin
+- **startTime**: Set by admin
+- **endTime**: Set by admin
 - **isBooked**: Set to false by default
 
 ### Listing availability slots
