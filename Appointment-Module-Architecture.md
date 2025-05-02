@@ -61,3 +61,21 @@ erDiagram
 ## Manage Available Dates
 
 The first process ever needed to create an appointment it's creating `AvaiabilitySlots` this term corresponds to the time that an appointment will cover. 
+
+```mermaid
+sequenceDiagram
+    participant A as Admin
+    participant B as Backend
+    participant DB as Database
+
+    A ->> B: Admin Creates availability slot
+    B ->> DB: Slot is saved in database
+```
+
+When the slot is created we have to store a new record in `AvailabilitySlot` table with following information:
+
+- **id**: Generated
+- **userId**: Set to null since no user is using it while creating it.
+- **start_time**: Set by admin
+- **end_time**: Set by admin
+- **is_booked**: Set to false by default
