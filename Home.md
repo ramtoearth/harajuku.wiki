@@ -47,7 +47,7 @@ erDiagram
         UUID userId FK
         TIMESTAMPTZ startTime
         TIMESTAMPTZ endTime
-        BOOLEAN is_booked
+        BOOLEAN isBooked
     }
     Appointment {
         UUID id PK
