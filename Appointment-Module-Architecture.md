@@ -24,7 +24,7 @@ When the slot is created we have to store a new record in `AvailabilitySlot` tab
 - **endTime**: Set by admin
 - **isBooked**: Set to false by default
 
-### Listing availability slots
+### Read availability slots
 
 ```mermaid
 sequenceDiagram
