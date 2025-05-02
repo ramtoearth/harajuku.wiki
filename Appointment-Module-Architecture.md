@@ -22,7 +22,7 @@ When the slot is created we have to store a new record in `AvailabilitySlot` tab
 - **userId**: This is de adminId to track who created this slot
 - **start_time**: Set by admin
 - **end_time**: Set by admin
-- **is_booked**: Set to false by default
+- **isBooked**: Set to false by default
 
 ### Listing availability slots
 
@@ -42,7 +42,7 @@ Listing `AvailabilitySlot` records must include the following filtering options:
 
 - userId: Filter by admin who created the slot.
 - month: All the dates available within a month.
-- is_booked: Filtering by this boolean flag.
+- isBooked: Filtering by this boolean flag.
 
 
 ### Updating availability slots
