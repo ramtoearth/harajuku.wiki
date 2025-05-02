@@ -1,6 +1,5 @@
 # Appointment Module
 
-```
 ## Manage available Dates
 
 The first process ever needed to create an appointment it's creating `AvaiabilitySlots` this term corresponds to the time that an appointment will cover. 
