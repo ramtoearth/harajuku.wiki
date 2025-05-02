@@ -9,6 +9,7 @@ erDiagram
     users ||--o{ Quote : creates
     TypeOfService ||--o{ Quote : has
     Quote ||--o{ QuoteImages : contains
+    Quote ||--o{ Appointment : has
     users ||--o{ AvailabilitySlot : creates
     users ||--o{ Appointment : books
     AvailabilitySlot ||--o{ Appointment : has
@@ -35,7 +36,6 @@ erDiagram
         TEXT description
         TEXT state
         REAL price
-        BOOLEAN testRequired
     }
     QuoteImages {
         UUID id PK
