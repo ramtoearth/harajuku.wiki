@@ -45,8 +45,8 @@ erDiagram
     AvailabilitySlot {
         UUID id PK
         UUID userId FK
-        TIMESTAMPTZ start_time
-        TIMESTAMPTZ end_time
+        TIMESTAMPTZ startTime
+        TIMESTAMPTZ endTime
         BOOLEAN is_booked
     }
     Appointment {
