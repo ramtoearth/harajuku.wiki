@@ -10,7 +10,7 @@ flowchart TD
     B@{shape: rect, label: Customer creates a quote}
     C@{shape: rect, label: Quote is marked as pending review}
     D@{shape: rect, label: Admin adds their review}
-    E@{shape: diamond, label: Customer needs a strand test}
+    E@{shape: diamond, label: Customer needs a hair strand test}
     E1@{shape: rect, label: User selects an availability slot}
     E2@{shape: rect, label: An appointment to do the test is made}
     F@{shape: rect, label: Admin adds the final price}
