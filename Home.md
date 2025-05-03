@@ -14,8 +14,9 @@ flowchart TD
     E1@{shape: rect, label: User selects an availability slot}
     E2@{shape: rect, label: An appointment to do the test is made}
     F@{shape: rect, label: Admin adds the final price}
-    F1@{shape: rect, label: Customer uploads payment proof}
-    F2@{shape: rect, label: Admin approves the payment}
+    F1@{shape: diamond, label: User cancels the appointment}
+    F2@{shape: rect, label: Customer uploads payment proof}
+    F3@{shape: rect, label: Admin approves the payment}
     G@{shape: rect, label: Customer selects an availability slot}
     G1@{shape: rect, label: Customer creates the final appointment}
     G2@{shape: rect, label: The slot is freed}
@@ -34,8 +35,10 @@ flowchart TD
     E2 --> F
     E --> |no| F
     F --> F1
-    F1 --> F2
-    F2 --> G
+    F1 --> |no|F2
+    F1 --> |yes| Z
+    F2 --> F3
+    F3 --> G
     G --> G1
     G1 --> H
     H --> |no|I
@@ -44,7 +47,6 @@ flowchart TD
     I --> |no| Z
     I --> |yes| I1
     I1 --> Z
-
 ```
 
 ## Entity relation model
