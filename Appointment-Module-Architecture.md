@@ -13,7 +13,12 @@ sequenceDiagram
     participant DB as Database
 
     A ->> B: Admin Creates availability slot
+    alt User does not have permission
+        B ->> A: Returns error
+    end
     B ->> DB: Slot is saved in database
+    DB ->> B: Record is returned
+    B ->> A: New slot is returned to user
 ```
 
 When the slot is created we have to store a new record in `AvailabilitySlot` table with following information:
@@ -33,6 +38,9 @@ sequenceDiagram
     participant DB as Database
 
     A ->> B: User requests listing AvailabilitySlot
+    alt User does not have permission
+        B ->> A: Returns an error
+    end
     B ->> DB: Queries a select comamnd
     DB ->> B: Returns available records
     B ->> A: Returns data to user
@@ -54,12 +62,15 @@ sequenceDiagram
     participant DB as Database
 
     A ->> B: Admin requests updating an AvailabilitySlot
+    alt User does not have permission
+        B ->> A: Returns an error
+    end
     alt AvailabilitySlot does not exist
         B ->> A: Returns an error
     end
     B ->> DB: Queries an update comamnd
     DB ->> B: Returns result
-    B ->> A: Returns an 200 ok
+    B ->> A: Returns a 200 ok
 ```
 
 ### Deleting an availability slot
@@ -79,7 +90,7 @@ sequenceDiagram
     end
     B ->> DB: Queries a delete comamnd
     DB ->> B: Returns result
-    B ->> A: Returns an 200 ok
+    B ->> A: Returns a 200 ok
 ```
 
 ## Appointments
@@ -106,3 +117,30 @@ sequenceDiagram
     DB ->> B: Returns record created
     B ->> C: Returns the Appointment
 ```
+
+The data needed to create an appointment involves
+
+- id: Generated
+- customerId: The customer requesting the resource
+- slotId: The id of the `AvailabilitySlot` the customer selected
+- quoteId: The quote the user is booking the appointment for
+- status: It has two different status as described [in](https://github.com/RamMaths/harajuku/wiki#entity-relation-model), it is *booked* by default.
+
+### Reading Appointments
+
+#### Admin perspective
+
+```mermaid
+sequenceDiagram
+    participant A as Admin
+    participant B as Backend
+    participant DB as Database
+
+    A ->> B: User requests listing Appointments
+    B ->> DB: Queries a select comamnd
+    DB ->> B: Returns available records
+    B ->> A: Returns data to user
+```
+
+
+#### Customer perspective
