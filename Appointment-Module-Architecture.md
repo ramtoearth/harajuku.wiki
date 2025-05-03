@@ -84,4 +84,23 @@ sequenceDiagram
 
 ## Create an appointment
 
-After the user lists available slots as described [here](#markdown-header-read-availability-slots)
+After the customer lists `AvailabilitySlots` they can book that specific slot and create an `Appointment`.
+
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant B as Backend
+    participant DB as Database
+
+
+    C ->> B: requests creating an Appointment
+    alt AvailabilitySlot does no exist
+        B ->> C: Returns an error
+    end
+    alt AvailabilitySlot has already been booked
+        B ->> C: Returns an error
+    end
+    B ->> DB: Queries an insert
+    DB ->> B: Returns record created
+    B ->> C: Returns the Appointment
+```
