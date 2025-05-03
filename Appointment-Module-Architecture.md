@@ -29,7 +29,7 @@ When the slot is created we have to store a new record in `AvailabilitySlot` tab
 - **endTime**: Set by admin
 - **isBooked**: Set to false by default
 
-### Read availability slots
+### Reading availability slots
 
 Here both User and Admin have permission to do this process.
 
@@ -117,6 +117,9 @@ sequenceDiagram
     participant DB as Database
 
     C ->> B: requests creating an Appointment
+    alt User does not have permission
+        B ->> C: Returns an error
+    end
     alt AvailabilitySlot does no exist
         B ->> C: Returns an error
     end
@@ -144,8 +147,6 @@ The data needed to create an appointment involves
 
 ### Reading Appointments
 
-#### Admin perspective
-
 ```mermaid
 sequenceDiagram
     participant A as Admin
@@ -153,10 +154,27 @@ sequenceDiagram
     participant DB as Database
 
     A ->> B: User requests listing Appointments
+    alt User does not have permission
+        B ->> A: Returns an error
+    end
     B ->> DB: Queries a select comamnd
     DB ->> B: Returns available records
     B ->> A: Returns data to user
 ```
 
-
 #### Customer perspective
+
+The customer is able to do the following with this process:
+
+- Query only the appointments they have created
+- Filter by month
+- Filter by week
+- Filter by month
+- Filter by day
+
+#### Admin perspective
+
+- Filter by customer
+- Filter by month
+- Filter by week
+- Filter by day 
