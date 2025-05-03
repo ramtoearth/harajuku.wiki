@@ -84,4 +84,4 @@ sequenceDiagram
 
 ## Create an appointment
 
-After the user lists available slots as described [here](###Readavailabilityslots)
+After the user lists available slots as described [here](#markdown-header-read-availability-slots)
