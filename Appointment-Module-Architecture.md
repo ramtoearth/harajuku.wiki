@@ -81,3 +81,7 @@ sequenceDiagram
     DB ->> B: Returns result
     B ->> A: Returns an 200 ok
 ```
+
+## Create an appointment
+
+After the user lists available slots as described [here](###Readavailabilityslots)
