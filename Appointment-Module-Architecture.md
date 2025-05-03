@@ -2,7 +2,7 @@
 
 ## AvailabilitySlots
 
-The first process ever needed to create an appointment it's creating `AvaiabilitySlots` this term corresponds to the time that an appointment will cover. 
+The first process ever needed to create an appointment it's creating `AvaiabilitySlots` this term corresponds to the time that an appointment will cover. **Only Admins are able to do this process**.
 
 ### Creating Availability slots
 
@@ -31,6 +31,8 @@ When the slot is created we have to store a new record in `AvailabilitySlot` tab
 
 ### Read availability slots
 
+Here both User and Admin have permission to do this process.
+
 ```mermaid
 sequenceDiagram
     participant A as Admin/Customer
@@ -55,6 +57,8 @@ Listing `AvailabilitySlot` records must include the following filtering options:
 
 ### Updating availability slots
 
+Only admins are allowed to do this process.
+
 ```mermaid
 sequenceDiagram
     participant A as Admin
@@ -75,6 +79,8 @@ sequenceDiagram
 
 ### Deleting an availability slot
 
+Only admins are allowed to do this process
+
 ```mermaid
 sequenceDiagram
     participant A as Admin
@@ -82,6 +88,9 @@ sequenceDiagram
     participant DB as Database
 
     A ->> B: Admin requests deleting an AvailabilitySlot
+    alt User does not have permission
+        B ->> A: Returns an error
+    end
     alt AvailabilitySlot does not exist
         B ->> A: Returns an error
     end
@@ -99,18 +108,25 @@ After the customer lists `AvailabilitySlots` they can book that specific slot an
 
 ### Creating an appointment
 
+Both customers and admins are able to do this process.
+
 ```mermaid
 sequenceDiagram
     participant C as Customer
     participant B as Backend
     participant DB as Database
 
-
     C ->> B: requests creating an Appointment
     alt AvailabilitySlot does no exist
         B ->> C: Returns an error
     end
     alt AvailabilitySlot has already been booked
+        B ->> C: Returns an error
+    end
+    alt slotId does not exist
+        B ->> C: Returns an error
+    end
+    alt quoteId does not exist
         B ->> C: Returns an error
     end
     B ->> DB: Queries an insert
