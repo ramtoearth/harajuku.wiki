@@ -59,6 +59,7 @@ erDiagram
     TypeOfService ||--o{ Quote : has
     Quote ||--o{ QuoteImages : contains
     Quote ||--o{ Appointment : has
+    Quote ||--o{ PaymentProof : has
     users ||--o{ AvailabilitySlot : creates
     users ||--o{ Appointment : books
     AvailabilitySlot ||--o{ Appointment : has
@@ -89,6 +90,7 @@ erDiagram
     QuoteImages {
         UUID id PK
         UUID quoteId FK
+        TEXT name
         TEXT url
     }
     AvailabilitySlot {
@@ -104,5 +106,11 @@ erDiagram
         UUID slotId FK
         UUID quoteId FK
         appointment_status_enum status "booked, cancelled, completed, needs_review"
+    }
+    PaymentProof {
+        UUID id PK
+        UUID quoteId FK
+        TEXT name
+        TEXT url
     }
 ```
