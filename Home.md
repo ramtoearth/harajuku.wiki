@@ -1,4 +1,46 @@
-# Architecture Overview
+# Harajuku Backend
+
+## System high overview
+
+This is a high overview of the process we want to cover with this system.
+
+```mermaid
+flowchart TD
+    A@{shape: pill, label: start}
+    B@{shape: rect, label: Customer creates a quote}
+    C@{shape: rect, label: Quote is marked as pending review}
+    D@{shape: rect, label: Admin adds their review}
+    E@{shape: diamond, label: Customer needs a strand test}
+    E1@{shape: rect, label: User selects an availability slot}
+    E2@{shape: rect, label: An appointment to do the test is made}
+    F@{shape: rect, label: Admin adds the final price}
+    G@{shape: rect, label: Customer selects an availability slot}
+    G1@{shape: rect, label: Customer creates the final appointment}
+    G2@{shape: rect, label: The slot is freed}
+    H@{shape: diamond, label: Customer reschedules the appointment}
+    I@{shape: diamond, label: Customer cancels the appointment}
+    I1@{shape: rect, label: The slot is freed}
+    Z@{shape: pill, label: end}
+    
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> |yes| E1
+    E1 --> E2
+    E2 --> F
+    E --> |no| F
+    F --> G
+    G --> G1
+    G1 --> H
+    H --> |no|I
+    H --> |yes|G2
+    G2 --> G
+    I --> |no| Z
+    I --> |yes| I1
+    I1 --> Z
+```
 
 ## Entity relation model
 
