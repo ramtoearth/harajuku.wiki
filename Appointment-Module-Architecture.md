@@ -84,6 +84,8 @@ sequenceDiagram
 
 ## Create an appointment
 
+### Creating an appointment
+
 After the customer lists `AvailabilitySlots` they can book that specific slot and create an `Appointment`.
 
 ```mermaid
