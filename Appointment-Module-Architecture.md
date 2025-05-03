@@ -1,6 +1,6 @@
 # Appointment Module
 
-## Manage available Dates
+## AvailabilitySlots
 
 The first process ever needed to create an appointment it's creating `AvaiabilitySlots` this term corresponds to the time that an appointment will cover. 
 
@@ -82,7 +82,7 @@ sequenceDiagram
     B ->> A: Returns an 200 ok
 ```
 
-## Create an appointment
+## Appointments
 
 After the customer lists `AvailabilitySlots` they can book that specific slot and create an `Appointment`.
 
