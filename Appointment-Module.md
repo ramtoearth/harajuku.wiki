@@ -112,11 +112,11 @@ Both customers and admins are able to do this process.
 
 ```mermaid
 sequenceDiagram
-    participant C as Customer
+    participant C as User
     participant B as Backend
     participant DB as Database
 
-    C ->> B: requests creating an Appointment
+    C ->> B: User (Customer/Admin) requests creating an Appointment
     alt User does not have permission
         B ->> C: Returns an error
     end
@@ -149,7 +149,7 @@ The data needed to create an appointment involves
 
 ```mermaid
 sequenceDiagram
-    participant A as Admin
+    participant A as User
     participant B as Backend
     participant DB as Database
 
