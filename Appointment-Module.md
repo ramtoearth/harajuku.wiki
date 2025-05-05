@@ -177,4 +177,44 @@ The customer is able to do the following with this process:
 - Filter by customer
 - Filter by month
 - Filter by week
-- Filter by day 
+- Filter by day
+
+### Updating Appointments
+
+```mermaid
+sequenceDiagram
+    participant A as Admin
+    participant B as Backend
+    participant DB as Database
+
+    A ->> B: Admin requests updating an Appointment
+    alt User does not have permission
+        B ->> A: Returns an error
+    end
+    alt Appointment does not exist
+        B ->> A: Returns an error
+    end
+    B ->> DB: Queries an update comamnd
+    DB ->> B: Returns result
+    B ->> A: Returns a 200 ok
+```
+
+### Deleting an appointment
+
+```mermaid
+sequenceDiagram
+    participant A as User
+    participant B as Backend
+    participant DB as Database
+
+    A ->> B: User requests deleting an Appointment
+    alt User does not have permission
+        B ->> A: Returns an error
+    end
+    alt Appointment does not exist
+        B ->> A: Returns an error
+    end
+    B ->> DB: Queries a delete comamnd
+    DB ->> B: Returns result
+    B ->> A: Returns a 200 ok
+```
