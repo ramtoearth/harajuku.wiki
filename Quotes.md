@@ -49,12 +49,12 @@ sequenceDiagram
     B ->> U: returns result
     alt Approves
         U ->> B: Admin approves the appopintment
-        B ->> DB: marks appointment as booked
         alt if slot selected is already booked
             B ->> E: send an email to customer to reschedule
             B ->> DB: appointment slot is marked as null
             B ->> U: returns an error
         end
+        B ->> DB: marks appointment as booked
         B ->> DB: marks isBooked flag as true to the slot
         B ->> E: Sends an email to customer that an appointment has been approved
         B ->> U: returns result
