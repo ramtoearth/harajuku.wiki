@@ -183,11 +183,11 @@ The customer is able to do the following with this process:
 
 ```mermaid
 sequenceDiagram
-    participant A as Admin
+    participant A as User
     participant B as Backend
     participant DB as Database
 
-    A ->> B: Admin requests updating an Appointment
+    A ->> B: User requests updating an Appointment
     alt User does not have permission
         B ->> A: Returns an error
     end
