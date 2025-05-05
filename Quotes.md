@@ -34,6 +34,16 @@ sequenceDiagram
     alt slot is already booked
         B ->> U: returns an error
     end
+    alt slot does not exist
+        B ->> U: returns an error
+    end
+    alt quote does not exist
+        B ->> U: returns an error
+    end
+    alt quote is nos marked as requires test
+        B ->> U: returns an error
+    end
+   
     B ->> DB: Creates an Appointment and marked as needs review
     B ->> E: Sends an email to admin
     B ->> U: returns result
