@@ -53,7 +53,10 @@ Listing `AvailabilitySlot` records must include the following filtering options:
 - userId: Filter by admin who created the slot.
 - month: All the dates available within a month.
 - byState: 
-    - Free slots: matches any slot that is not linked to an appointment or any slot that is linked to an appointment but the appointment status is `needs_review`.
+    - Free slots
+        - matches any slot that is not linked to an appointment.
+        - any slot that is linked to an appointment but the appointment status is `needs_review`.
+        - slots that have not been marked as booked
 
 
 ### Updating availability slots
