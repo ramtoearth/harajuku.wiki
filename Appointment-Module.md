@@ -57,6 +57,7 @@ Listing `AvailabilitySlot` records must include the following filtering options:
         - matches any slot that is not linked to an appointment.
         - any slot that is linked to an appointment but the appointment status is `needs_review`.
         - slots that have not been marked as booked
+    - Booked slots
 
 
 ### Updating availability slots
